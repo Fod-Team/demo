@@ -4,14 +4,14 @@ services:
     build: ./reverse-proxy
     environment:
       HTTPS: ${HTTPS}
-      FRONTEND_DOMAIN_NAME: ${FRONTEND_DOMAIN_NAME}
-      BACKEND_DOMAIN_NAME: ${BACKEND_DOMAIN_NAME}
-      DOMAIN_VALIDATION_KEY: ${DOMAIN_VALIDATION_KEY}
+      FRONTEND_DOMAIN_NAME: ${fodubu.com}
+      BACKEND_DOMAIN_NAME: ${api.fodubu.com}
+      DOMAIN_VALIDATION_KEY: ${fodubu.com/.wellknown/pi-backend-verification.html}
     ports:
       - "80:80"
       - "443:443"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      mainnet: ["CMD", "curl", "-f", "http://localhost:80"]
       interval: 30s
       timeout: 10s
       retries: 5
@@ -19,29 +19,29 @@ services:
       - ${DATA_DIRECTORY}/reverse-proxy/etc-letsencrypt:/etc/letsencrypt/
 
   frontend:
-    build: ./frontend
+    build:
     environment:
-      BACKEND_URL: ${BACKEND_URL}
+      BACKEND_URL: ${https://api.fodubu.com}
 
   backend:
     build: ./backend
     environment:
-      NODE_ENV: ${ENVIRONMENT}
+      NODE_ENV: ${production}
       SESSION_SECRET: ${SESSION_SECRET}
       PI_API_KEY: ${PI_API_KEY}
-      PLATFORM_API_URL: ${PLATFORM_API_URL}
+      PLATFORM_API_URL: ${https://api.fodubu.com}
       MONGO_HOST: mongo
-      MONGODB_DATABASE_NAME: ${MONGODB_DATABASE_NAME}
+      MONGODB_DATABASE_NAME: ${fodubu-mongodb}
       MONGODB_USERNAME: ${MONGODB_USERNAME}
-      MONGODB_PASSWORD: ${MONGODB_PASSWORD}
-      FRONTEND_URL: ${FRONTEND_URL}
+      MONGODB_PASSWORD: ${strongpassword}
+      FRONTEND_URL: ${https://fodubu.com}
 
   mongo:
-    image: mongo:5.0
+    image: mongo:8.0
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+      MONGO_INITDB USERNAME: ${doAdmin}
+      MONGO_INITDB PASSWORD: ${stongPassword}
     ports:
-      - 27027:27017
+      - 205060:25060
     volumes:
       - ${DATA_DIRECTORY}/mongo/data:/data/db
