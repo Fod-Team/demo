@@ -1,10 +1,10 @@
 // PM2 config file to run the app in production mode.
-// Make sure the name of this file ends with config.js
+// name of this file ends with config.js
 
 module.exports = {
   apps: [{
-    name: "demoapp-backend",
-    script: "/usr/src/app/build/index.js",
+    name: "fodubu-pi-backend",
+    script: "/usr/src/fodubu-pi-backend/build/ecosystem.config.js",
     exec_mode: "cluster",
     instances: 4,
   }]
